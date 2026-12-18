@@ -1,12 +1,61 @@
 <!DOCTYPE html>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeadlineOS</title>
-<h1>DeadlineOS</h1>
-<form id="form">
-  <input id="title" placeholder="Task" required>
-  <input id="date" type="date">
-  <input id="time" type="time">
-  <button>Add</button>
-</form>
-<ul id="list"></ul>
-<script src="app.js"></script>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeadlineOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>DeadlineOS</h1>
+      <p class="tagline">Never miss a college deadline.</p>
+
+      <div class="stats">
+        <div class="stat"><span id="statTotal">0</span><small>Pending</small></div>
+        <div class="stat"><span id="statWeek">0</span><small>Due this week</small></div>
+        <div class="stat"><span id="statOverdue">0</span><small>Overdue</small></div>
+      </div>
+      <p id="streak" class="streak"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card add-card">
+      <h2 id="formTitle">New task</h2>
+      <form id="form">
+        <input id="title" placeholder="What is due?" required>
+        <input id="date" type="date">
+        <input id="time" type="time">
+        <select id="type">
+          <option>Assignment</option>
+          <option>Exam</option>
+          <option>Lab / Record</option>
+          <option>Project</option>
+          <option>Other</option>
+        </select>
+        <textarea id="steps" rows="3" placeholder="Break it into steps, one per line (optional)"></textarea>
+        <button id="mainButton" class="primary">Add task</button>
+      </form>
+    </section>
+
+    <div class="list-head">
+      <h2 class="section-title">Your deadlines</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="pending">Pending</button>
+        <button class="tab" data-tab="done">Completed</button>
+      </div>
+    </div>
+
+    <ul id="list"></ul>
+    <p id="empty" class="empty"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
